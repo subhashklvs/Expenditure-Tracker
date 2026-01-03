@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="neon">💰 Expense Tracker</h1>
+
+    <form method="POST" class="glass">
+        <input type="date" name="date" id="date" required>
+        <input type="text" name="item" placeholder="Item" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+        <button>Add Expense</button>
+    </form>
+
+    <h2>Total Spent: ₹{{ grand_total }}</h2>
+    <a class="download" href="/download">⬇ Download 30 Days PDF</a>
+
+    {% for (date, day), data in grouped.items() %}
+    <div class="card glass">
+        <h3>{{ date }} ({{ day }})</h3>
+
+        <ul>
+            {% for id, d, dy, item, cat, amt in data["items"] %}
+            <li>
+                {{ item }} - {{ cat }} : ₹{{ amt }}
+                <a href="/delete/{{ id }}">❌</a>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <h4>Day Total: ₹{{ data.total }}</h4>
+    </div>
+    {% endfor %}
+
+</div>
+
+<script src="/static/theme.js"></script>
+<script>
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").value = today;
+</script>
+
+</body>
+</html>

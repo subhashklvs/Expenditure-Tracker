@@ -1,0 +1,70 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0f0f0f, #000);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+}
+
+.neon {
+    font-size: 2.5rem;
+    color: #ff003c;
+    text-shadow: 0 0 10px #ff003c, 0 0 20px #ff003c;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 40px rgba(255,0,60,0.4);
+    padding: 20px;
+    margin: 20px 0;
+    transform: perspective(900px) rotateX(3deg);
+}
+
+form input, form button {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    background: linear-gradient(135deg, #ff003c, #ff7a00);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.card li {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+}
+
+a {
+    color: #ff003c;
+    text-decoration: none;
+}
+
+.download {
+    display: inline-block;
+    margin: 10px;
+}
